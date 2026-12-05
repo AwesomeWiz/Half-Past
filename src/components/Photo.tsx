@@ -17,7 +17,7 @@ export function Photo({
   priority?: boolean;
 }) {
   const [w, h, small] = photos[name] ?? [1100, 1375, 480];
-  const widths = priority ? [small, 1120, w] : [small, w];
+  const widths = priority ? [small, 960, 1120, w] : [small, w];
   return (
     <img
       src={"/art/" + name + "-" + w + ".webp"}

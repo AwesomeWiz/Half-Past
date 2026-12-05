@@ -11,6 +11,7 @@ import { Home } from "./pages/Home";
 import { FindUs } from "./pages/FindUs";
 import { gsap, motion, reduced, ScrollTrigger, useGSAP } from "./lib/motion";
 import { routes } from "./data/site";
+import { editorialMotion } from "./lib/editorialMotion";
 
 function firstVisit() {
   return document.documentElement.hasAttribute("data-intro") && !reduced();
@@ -41,14 +42,12 @@ export function App() {
     const timeout = setTimeout(done, 2100);
     const media = matchMedia("(prefers-reduced-motion: reduce)");
     media.addEventListener("change", done);
-    const tl = gsap
-      .timeline()
-      .from(intro.current?.querySelector("img") ?? [], {
-        autoAlpha: 0,
-        y: 10,
-        duration: 0.56,
-        ease: motion.ease,
-      });
+    const tl = gsap.timeline().from(intro.current?.querySelector("img") ?? [], {
+      autoAlpha: 0,
+      y: 10,
+      duration: 0.56,
+      ease: motion.ease,
+    });
     const photo =
       root.current?.querySelector<HTMLImageElement>(".entry-photo img");
     let alive = true;
@@ -151,58 +150,35 @@ export function App() {
           );
         timeline
           .from(
-            ".entry-photo",
-            { clipPath: "inset(0 0 0 100%)", duration: motion.image },
+            "h1 .line-mask > *",
+            {
+              yPercent: 104,
+              duration: 0.84,
+              stagger: 0.095,
+              ease: "power4.out",
+            },
             delay,
           )
-          .from(".bar", { opacity: 0, y: -5, duration: 0.45 }, delay + 0.05)
+          .from(
+            ".entry-photo",
+            {
+              clipPath: find ? "inset(0 0 14% 0)" : "inset(0 0 0 78%)",
+              duration: find ? 0.72 : 0.95,
+            },
+            delay + 0.04,
+          )
+          .from(".bar", { opacity: 0.15, y: -4, duration: 0.42 }, delay)
           .from(
             ".entry",
-            { opacity: 0, y: 15, duration: 0.66, stagger: 0.075 },
-            delay + 0.12,
+            {
+              opacity: 0.24,
+              y: 9,
+              duration: 0.48,
+              stagger: find ? 0.043 : 0.07,
+            },
+            delay + 0.17,
           );
-        // Animate on entry so offscreen content remains available before scrolling.
-        root.current
-          ?.querySelectorAll<HTMLElement>(
-            ".reveal,.photo-reveal,.seal,.footer-info,.wordmark img",
-          )
-          .forEach((el) => {
-            ScrollTrigger.create({
-              trigger: el,
-              start: "top 97%",
-              once: true,
-              onEnter: () => {
-                if (el.classList.contains("photo-reveal")) {
-                  gsap.from(el, {
-                    clipPath: el.classList.contains("space-two")
-                      ? "inset(0 100% 0 0)"
-                      : "inset(0 0 12% 0)",
-                    opacity: 0.45,
-                    duration: motion.image,
-                    ease: motion.ease,
-                  });
-                  gsap.from(el.firstElementChild, {
-                    scale: 1.04,
-                    duration: motion.image,
-                    ease: motion.ease,
-                  });
-                } else if (el.classList.contains("seal"))
-                  gsap.from(el, {
-                    rotation: 12,
-                    opacity: 0,
-                    duration: motion.reveal,
-                  });
-                else
-                  gsap.from(el, {
-                    opacity: 0.2,
-                    y: el.parentElement?.className === "wordmark" ? 32 : 12,
-                    duration: motion.reveal,
-                    ease: motion.ease,
-                    clearProps: "transform,opacity",
-                  });
-              },
-            });
-          });
+        if (root.current) editorialMotion(root.current);
       });
       let alive = true;
       void document.fonts.ready.then(() => {

@@ -8,6 +8,7 @@ import {
 import { menu, priceLabel } from "../data/menu";
 import { gsap, motion, reduced } from "../lib/motion";
 import { Photo } from "./Photo";
+import { LineMask } from "./LineMask";
 
 const mobileQuery = matchMedia("(max-width:760px)");
 function subscribe(fn: () => void) {
@@ -38,6 +39,33 @@ export function Menu() {
     contents.forEach((node, i) => {
       if (i === active) {
         gsap.set(node, { visibility: "visible" });
+        const title = node.querySelector(".line-mask > *");
+        const rows = node.querySelectorAll("li");
+        handles.push(
+          gsap.fromTo(
+            title,
+            { yPercent: animate ? 74 : 0 },
+            {
+              yPercent: 0,
+              duration: animate ? 0.4 : 0,
+              ease: motion.ease,
+              overwrite: true,
+            },
+          ),
+          gsap.fromTo(
+            rows,
+            { opacity: animate ? 0 : 1, y: animate ? 6 : 0 },
+            {
+              opacity: 1,
+              y: 0,
+              delay: animate ? 0.075 : 0,
+              stagger: animate ? 0.018 : 0,
+              duration: animate ? 0.28 : 0,
+              ease: motion.ease,
+              overwrite: true,
+            },
+          ),
+        );
         handles.push(
           gsap.fromTo(
             node,
@@ -85,8 +113,10 @@ export function Menu() {
       className="menu-section"
       tabIndex={-1}
     >
-      <div className="section-row reveal">
-        <h2 id="menu-heading">The Menu</h2>
+      <div className="section-row">
+        <h2 id="menu-heading">
+          <LineMask>The Menu</LineMask>
+        </h2>
         <a
           className="button"
           download="Half-Past-Menu.pdf"
@@ -115,7 +145,6 @@ export function Menu() {
               onClick={() => setActive(i)}
               onKeyDown={(e) => keydown(e, i)}
               className="category"
-              style={{ zIndex: menu.length - i }}
             >
               <span className="card-art">
                 <Photo
@@ -141,7 +170,9 @@ export function Menu() {
                 tabIndex={i === active ? 0 : -1}
                 className="menu-panel"
               >
-                <h3>{c.name}</h3>
+                <h3>
+                  <LineMask>{c.name}</LineMask>
+                </h3>
                 <ul
                   className="price-list"
                   style={{

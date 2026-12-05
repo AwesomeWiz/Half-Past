@@ -1,4 +1,7 @@
 import { Link } from "react-router-dom";
+import { Fragment } from "react";
+import { LineMask } from "../components/LineMask";
+import { story } from "../data/story";
 import { Menu } from "../components/Menu";
 import { Photo } from "../components/Photo";
 const reviews = [
@@ -24,8 +27,8 @@ export function Home() {
       <section className="hero">
         <div className="hero-copy">
           <h1>
-            <span className="entry">Good things take time</span>
-            <em className="entry">Great coffee takes a moment</em>
+            <LineMask>Good things take time</LineMask>{" "}
+            <LineMask italic>Great coffee takes a moment</LineMask>
           </h1>
           <p className="entry">A little less rush, a little more roast.</p>
           <Link to="/#menu" className="button entry">
@@ -36,7 +39,7 @@ export function Home() {
           <Photo
             name="hero"
             alt="Sunlight on the timber coffee counter beneath the HALF PAST. wordmark"
-            sizes="(max-width:760px) 100vw, 83vw"
+            sizes="(max-width:760px) 100vw, clamp(748px, 110svh, 1014px)"
             priority
           />
         </div>
@@ -47,26 +50,28 @@ export function Home() {
         aria-label="Our Story"
         tabIndex={-1}
       >
-        <div className="story-copy">
-          <p className="reveal">
-            Born in the little lanes of Fort Kochi, HALF PAST. takes its cue
-            from a neighbourhood that moves to its own rhythm. Where mornings
-            unfold slowly and conversations rarely end with the last sip.
-          </p>
-          <p className="reveal">
-            We wanted to create a place that feels just like that. Somewhere
-            between the first coffee and the last crumb, where time is yours to
-            spend, not chase.
-          </p>
+        <div className="story-inner">
+          <div className="story-copy">
+            {story.map((text) => (
+              <p key={text}>
+                {text.split(" ").map((word, i) => (
+                  <Fragment key={i}>
+                    {i > 0 ? " " : ""}
+                    <span className="story-word">{word}</span>
+                  </Fragment>
+                ))}
+              </p>
+            ))}
+          </div>
+          <img
+            className="nets"
+            alt=""
+            width="960"
+            height="720"
+            src="/art/nets.webp"
+            loading="lazy"
+          />
         </div>
-        <img
-          className="nets reveal"
-          alt=""
-          width="960"
-          height="720"
-          src="/art/nets.webp"
-          loading="lazy"
-        />
       </section>
       <Menu />
       <section
@@ -75,43 +80,50 @@ export function Home() {
         tabIndex={-1}
         aria-labelledby="space-heading"
       >
-        <h2 id="space-heading" className="reveal">
-          Our Space
+        <h2 id="space-heading">
+          <LineMask>Our Space</LineMask>
         </h2>
-        <figure className="space-one photo-reveal">
-          <Photo
-            name="space-1"
-            alt="Warm arched windows beside the café counter"
-            sizes="(max-width:760px) 80vw, 36vw"
-          />
-        </figure>
-        <p className="space-intro reveal">
-          A sunny corner, a familiar seat, a conversation without a clock.
-          Whether you're here for five minutes or an entire afternoon, there's
-          always room for you.
-        </p>
-        <figure className="space-two photo-reveal">
-          <Photo
-            name="space-2"
-            alt="A quiet table for two by the window"
-            sizes="(max-width:760px) 74vw, 38vw"
-          />
-        </figure>
-        <figure className="space-three photo-reveal">
-          <Photo
-            name="space-3"
-            alt="A green coffee cup and small flowers on a sunlit wooden table"
-            sizes="(max-width:760px) 84vw, 45vw"
-          />
-        </figure>
-        <p className="space-close reveal">
-          A good place to lose track of time, one sip at a time.
-        </p>
+        <div className="space-spread">
+          <div className="space-column">
+            <figure className="space-one photo-reveal">
+              <Photo
+                name="space-1"
+                alt="Warm arched windows beside the café counter"
+                sizes="(max-width:760px) 77vw, 365px"
+              />
+            </figure>
+            <figure className="space-three photo-reveal">
+              <Photo
+                name="space-3"
+                alt="A green coffee cup and small flowers on a sunlit wooden table"
+                sizes="(max-width:760px) 78vw, 414px"
+              />
+            </figure>
+          </div>
+          <div className="space-column">
+            <p className="space-intro reveal">
+              A sunny corner, a familiar seat, a conversation without a clock.
+              Whether you're here for five minutes or an entire afternoon,
+              there's always room for you.
+            </p>
+            <figure className="space-two photo-reveal">
+              <Photo
+                name="space-2"
+                alt="A quiet table for two by the window"
+                sizes="(max-width:760px) 70vw, 393px"
+              />
+            </figure>
+            <p className="space-close">
+              <LineMask>A good place to lose track of time,</LineMask>{" "}
+              <LineMask>one sip at a time.</LineMask>
+            </p>
+          </div>
+        </div>
       </section>
       <section className="guests" aria-labelledby="guests-heading">
         <div className="guest-head">
-          <h2 id="guests-heading" className="reveal">
-            What Our Guests Say
+          <h2 id="guests-heading">
+            <LineMask>What Our Guests Say</LineMask>
           </h2>
           <p className="reveal">
             A few kind words from the other side of the counter.
@@ -119,7 +131,7 @@ export function Home() {
         </div>
         <div className="reviews">
           {reviews.map(([name, rating, quote]) => (
-            <figure className="review reveal" key={name}>
+            <figure className="review" key={name}>
               <span
                 className="stars"
                 role="img"

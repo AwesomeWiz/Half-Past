@@ -1,14 +1,15 @@
 import { Photo } from "../components/Photo";
 import { Directions, Socials, Telephone } from "../components/Layout";
 import { site } from "../data/site";
+import { LineMask } from "../components/LineMask";
 export function FindUs() {
   return (
     <section className="find">
       <div className="find-intro">
         <p className="eyebrow entry">Find Us</p>
         <h1>
-          <span className="entry">It's about time</span>{" "}
-          <em className="entry">we met.</em>
+          <LineMask>It's about time</LineMask>{" "}
+          <LineMask italic>we met.</LineMask>
         </h1>
         <p className="find-lede entry">Come by. Stay a little.</p>
       </div>
@@ -17,7 +18,7 @@ export function FindUs() {
           name="exterior"
           alt="The HALF PAST. façade with three arched openings shaded by trees on Bastian Street"
           priority
-          sizes="(max-width:760px) 100vw, 57vw"
+          sizes="(max-width:760px) 91vw, 840px"
         />
       </div>
       <div className="find-details">
