@@ -41,7 +41,7 @@ export default defineConfig(({ mode }) => {
                   tag: "script",
                   injectTo: "head-prepend",
                   children:
-                    "try{if(!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('half-past:intro'))document.documentElement.dataset.intro=''}catch{}",
+                    "try{if(location.pathname==='/'&&!location.hash&&!matchMedia('(prefers-reduced-motion: reduce)').matches&&!sessionStorage.getItem('half-past:intro'))document.documentElement.dataset.intro=''}catch{}",
                 },
               ],
             };

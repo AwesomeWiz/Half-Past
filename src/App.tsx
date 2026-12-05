@@ -13,12 +13,7 @@ import { gsap, motion, reduced, ScrollTrigger, useGSAP } from "./lib/motion";
 import { routes } from "./data/site";
 
 function firstVisit() {
-  if (reduced() || window.location.hash) return false;
-  try {
-    return !sessionStorage.getItem("half-past:intro");
-  } catch {
-    return true;
-  }
+  return document.documentElement.hasAttribute("data-intro") && !reduced();
 }
 const positions = new Map<string, number>();
 export function App() {
