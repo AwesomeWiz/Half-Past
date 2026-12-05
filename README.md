@@ -40,17 +40,21 @@ To regenerate the artwork with Python 3.13 in an isolated environment, install P
 
 Piazzolla regular and italic are locally served WOFF2 files from Fontsource. The site uses the system Helvetica, Helvetica Neue and Arial stack. The mobile menu uses a vertical accordion with keyboard-operable category tabs. Reduced-motion preferences bypass the splash, masks and decorative reveals.
 
-## Delivery verification
+## Creative refinement verification
 
-The approved PDF was rendered at 2048 pixels wide and compared with a settled browser capture at its 1280-pixel reference width. The homepage is 5841 pixels tall at that width. The hero ends at y=832, the story ends at y=1664 and the footer starts at y=5213. The three Our Space photographs start at y=3119, 3375 and 3823. The browser and PDF agree at these landmarks. Letter rasterisation, the generated grain, the traced logos and the small fictional-project disclosure account for local differences.
+The homepage keeps the PDF’s copy, colours, identity and sequence. At 1280 × 720 the hero photograph is 446 px tall, compared with 685 px initially, and the menu accordion measures 996 × 353 px. Both routes were inspected from 320 to 1920 CSS pixels across ten viewport sizes. Neither route showed horizontal overflow.
 
-Functional coverage includes Chromium, Firefox and WebKit on Windows. Both routes were checked at 320, 375, 390, 430, 768, 1024, 1280, 1440 and 1920 CSS pixels. The Chromium axe scan covers both routes on desktop and mobile, plus the open mobile navigation. The downloaded PDFs from all three engines matched the generated file. Text extraction and a print proof verified both pages, five categories and all 32 prices.
+The paper generator combines short directional fibres with fine grain around the Oat Milk base. Run `python scripts/generate-paper.py` with NumPy and Pillow to rebuild the 22 KB tile independently of the photos and logos. The reference screenshot appears only in the local comparison proof. In 256-pixel crops, the brightness variation between 16 × 16 blocks measured 1.70 in the old paper, 0.34 in the new paper and 0.38 in the reference on an 8-bit scale.
 
-A Lighthouse 13.7 simulated-mobile audit of the local production build measured the following.
+Our Story scrolls naturally. Words brighten in reading order, reverse on upward scroll and inherit full Oat Milk with reduced motion. The starting ink measures 4.89:1 against Olive. The paragraphs retain ordinary selectable text and a JavaScript-disabled reading fallback.
 
-| Route | Performance | Accessibility | Best practices | LCP | CLS | Total blocking time |
+The production build and lint passed. Playwright ran 24 functional cases across Chromium, Firefox and WebKit on Windows, plus one Chromium accessibility scan. Coverage includes transient navigation underlines, contiguous panels during rapid switches, keyboard operation, all menu items and prices, PDF downloads, reading progress in both directions and motion cleanup after leaving a route.
+
+| Simulated mobile · Lighthouse 13.7 | Performance | Accessibility | Best practices | LCP | CLS | Total blocking time |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Homepage | 98 | 100 | 100 | 0.8 s | 0 | 110 ms |
-| Find Us | 96 | 100 | 100 | 2.8 s | 0 | 60 ms |
+| Homepage | 96 | 100 | 100 | 0.8 s | 0 | 150 ms |
+| Find Us | 99 | 100 | 100 | 2.3 s | 0 | 60 ms |
 
-Find Us exceeded the 2.5-second LCP target by 0.3 seconds in this run. Real-user INP and performance on a public deployment remain unmeasured.
+The previous homepage performance score was 98 with 0.8 s LCP. Find Us previously scored 96 with 2.8 s LCP. These are local lab runs. Field INP and performance on physical devices remain unmeasured.
+
+The delivery workspace contains the comparison images, per-section and per-category screenshots, Lighthouse reports and `editorial-walkthrough.webm` in `artifacts/task-002/`. Set `CAPTURE_DIR` when running the capture script to choose the output directory.
