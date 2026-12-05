@@ -1,7 +1,7 @@
 """Prepare web assets from supplied originals. Requires Pillow, NumPy and vtracer."""
 from pathlib import Path
 import xml.etree.ElementTree as ET
-import numpy as np
+import runpy
 from PIL import Image
 import vtracer
 
@@ -14,10 +14,10 @@ photos = {'hero': 'hero image', 'exterior': 'Find Us', 'coffee': 'coffee',
           'bakery': 'bakery', **{f'space-{i}': f'Our Space {i}' for i in range(1, 4)}}
 for name, source in photos.items():
     original = Image.open(SOURCE / (source + '.png'))
-    sizes = [640, 1120, original.width] if name in ('hero', 'exterior') else [480, min(1100, original.width)]
+    sizes = [640, 960, 1120, original.width] if name in ('hero', 'exterior') else [480, min(1100, original.width)]
     for width in sizes:
         resized = original.resize((width, round(original.height * width / original.width)), Image.Resampling.LANCZOS)
-        resized.save(OUT / f'{name}-{width}.webp', quality=85, method=6)
+        resized.save(OUT / f'{name}-{width}.webp', quality=82 if width == 960 else 85, method=6)
 
 for name, source in [('nets', 'Cream Linework Chinese Fishing Nets'), ('seal', 'Half Past Fort Kochi Coffee Seal')]:
     image = Image.open(SOURCE / (source + '.png'))
@@ -46,14 +46,4 @@ for name, source in [('logo-primary', 'Half Past Fort Kochi Logo'), ('wordmark',
             path.set('fill', fill)
         ET.ElementTree(root).write(OUT / f'{name}{suffix}.svg', encoding='utf-8')
 
-# Periodic Fourier noise gives continuous edges at every frequency.
-rng = np.random.default_rng(1608)
-size = 768
-fy, fx = np.meshgrid(np.fft.fftfreq(size), np.fft.rfftfreq(size), indexing='ij')
-def paper_layer(radius):
-    spectrum = np.fft.rfft2(rng.normal(size=(size, size)))
-    grain = np.fft.irfft2(spectrum * np.exp(-2 * np.pi**2 * radius**2 * (fx**2 + fy**2)))
-    return (grain - grain.mean()) / grain.std()
-grain = sum(strength * paper_layer(radius) for radius, strength in [(0.42, 1.4), (1.3, 1.6), (5, 1.45), (25, 1.15), (67, 0.8)])
-rgb = np.clip(np.array([245, 242, 236]) + grain[:, :, None], 0, 255).round().astype('uint8')
-Image.fromarray(rgb).save(OUT / 'paper.webp', quality=92, method=6)
+runpy.run_path(str(ROOT / 'scripts' / 'generate-paper.py'))
