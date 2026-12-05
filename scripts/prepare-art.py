@@ -14,7 +14,7 @@ photos = {'hero': 'hero image', 'exterior': 'Find Us', 'coffee': 'coffee',
           'bakery': 'bakery', **{f'space-{i}': f'Our Space {i}' for i in range(1, 4)}}
 for name, source in photos.items():
     original = Image.open(SOURCE / (source + '.png'))
-    sizes = [640, original.width] if name in ('hero', 'exterior') else [480, min(1100, original.width)]
+    sizes = [640, 1120, original.width] if name in ('hero', 'exterior') else [480, min(1100, original.width)]
     for width in sizes:
         resized = original.resize((width, round(original.height * width / original.width)), Image.Resampling.LANCZOS)
         resized.save(OUT / f'{name}-{width}.webp', quality=85, method=6)
@@ -22,6 +22,10 @@ for name, source in photos.items():
 for name, source in [('nets', 'Cream Linework Chinese Fishing Nets'), ('seal', 'Half Past Fort Kochi Coffee Seal')]:
     image = Image.open(SOURCE / (source + '.png'))
     image.thumbnail((960, 720))
+    # The ink is single-colour. Clear nearly transparent export residue while retaining antialiasing.
+    alpha = image.getchannel('A').point(lambda a: 0 if a < 16 else min(255, round(a / 8) * 8))
+    image = Image.new('RGBA', image.size, '#F3EFE6' if name == 'nets' else '#30382B')
+    image.putalpha(alpha)
     image.save(OUT / (name + '.webp'), quality=88, method=6)
 
 # Trace the high-resolution ink silhouette, excluding faint export noise in the margins.
