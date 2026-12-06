@@ -40,7 +40,20 @@ To regenerate the artwork with Python 3.13 in an isolated environment, install P
 
 Piazzolla regular and italic are locally served WOFF2 files from Fontsource. The site uses the system Helvetica, Helvetica Neue and Arial stack. The mobile menu uses a vertical accordion with keyboard-operable category tabs. Reduced-motion preferences bypass the splash, masks and decorative reveals.
 
-## Creative refinement verification
+## Editorial layout and navigation (TASK-003)
+
+Desktop photography occupies 57% of the homepage width and meets the Olive story at the right edge. The navigation and hero occupy roughly 96% of the first viewport. Our Story fills at least one desktop viewport. Its word reveal finishes before the menu enters. On phones and portrait tablets, the hero stacks and the story follows its content height.
+
+The photographic menu has five category tabs and bounded Previous and Next controls. Keyboard arrows follow the orientation of the tabs, with Home and End jumping to either boundary. At each end, the unavailable chevron leaves the focus order and the opposite control receives focus when needed.
+
+Open `artifacts/task-003/comparisons.html` in the delivery workspace for 39 paired viewport screenshots, including each menu state on desktop and mobile. Both routes were checked at ten viewport sizes between 320 and 1920 pixels. The production cross-browser suite covers keyboard focus, pricing, downloads, reduced motion, interrupted transitions and story completion after resizing.
+
+| Simulated mobile · Lighthouse 13.7 | Performance | Accessibility | Best practices | LCP | CLS | Total blocking time |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Homepage | 97 | 100 | 100 | 0.8 s | 0 | 130 ms |
+| Find Us | 99 | 100 | 100 | 2.3 s | 0 | 50 ms |
+
+## Earlier creative refinement verification (TASK-002)
 
 The homepage keeps the PDF’s copy, colours, identity and sequence. At 1280 × 720 the hero photograph is 446 px tall, compared with 685 px initially, and the menu accordion measures 996 × 353 px. Both routes were inspected from 320 to 1920 CSS pixels across ten viewport sizes. Neither route showed horizontal overflow.
 
