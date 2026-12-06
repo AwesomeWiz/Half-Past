@@ -23,9 +23,9 @@ export function editorialMotion(page: HTMLElement) {
         scrollTrigger: {
           id: "story-reading",
           trigger: section,
-          start: "top 72%",
-          end: "bottom 64%",
-          scrub: 0.18,
+          start: "top 70%",
+          end: "bottom 102%",
+          scrub: 0.14,
           invalidateOnRefresh: true,
         },
       },

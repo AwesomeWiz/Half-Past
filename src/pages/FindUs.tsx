@@ -18,7 +18,7 @@ export function FindUs() {
           name="exterior"
           alt="The HALF PAST. façade with three arched openings shaded by trees on Bastian Street"
           priority
-          sizes="(max-width:760px) 91vw, 840px"
+          sizes="(max-width:760px) 96vw, (max-width:960px) and (orientation:portrait) 96vw, 53vw"
         />
       </div>
       <div className="find-details">

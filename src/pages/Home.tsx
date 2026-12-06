@@ -39,7 +39,7 @@ export function Home() {
           <Photo
             name="hero"
             alt="Sunlight on the timber coffee counter beneath the HALF PAST. wordmark"
-            sizes="(max-width:760px) 100vw, clamp(748px, 110svh, 1014px)"
+            sizes="(max-width:760px) 100vw, (max-width:960px) and (orientation:portrait) 100vw, 78vw"
             priority
           />
         </div>
@@ -89,14 +89,14 @@ export function Home() {
               <Photo
                 name="space-1"
                 alt="Warm arched windows beside the café counter"
-                sizes="(max-width:760px) 77vw, 365px"
+                sizes="(max-width:760px) 77vw, 34vw"
               />
             </figure>
             <figure className="space-three photo-reveal">
               <Photo
                 name="space-3"
                 alt="A green coffee cup and small flowers on a sunlit wooden table"
-                sizes="(max-width:760px) 78vw, 414px"
+                sizes="(max-width:760px) 78vw, 39vw"
               />
             </figure>
           </div>
@@ -110,7 +110,7 @@ export function Home() {
               <Photo
                 name="space-2"
                 alt="A quiet table for two by the window"
-                sizes="(max-width:760px) 70vw, 393px"
+                sizes="(max-width:760px) 70vw, 35vw"
               />
             </figure>
             <p className="space-close">
