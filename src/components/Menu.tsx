@@ -21,6 +21,7 @@ export function Menu() {
   const tabs = useRef<HTMLDivElement>(null);
   const panels = useRef<HTMLDivElement>(null);
   const previous = useRef(0);
+  const controls = useRef<(HTMLButtonElement | null)[]>([]);
   useLayoutEffect(() => {
     if (!tabs.current || !panels.current) return;
     const cards = Array.from(tabs.current.children);
@@ -36,6 +37,16 @@ export function Menu() {
         overwrite: true,
       }),
     );
+    controls.current.forEach((button) => {
+      if (button)
+        handles.push(
+          gsap.to(button, {
+            autoAlpha: button.disabled ? 0 : 1,
+            duration: animate ? 0.2 : 0,
+            overwrite: true,
+          }),
+        );
+    });
     contents.forEach((node, i) => {
       if (i === active) {
         gsap.set(node, { visibility: "visible" });
@@ -44,7 +55,7 @@ export function Menu() {
         handles.push(
           gsap.fromTo(
             title,
-            { yPercent: animate ? 74 : 0 },
+            { yPercent: animate ? (active > old ? 74 : -74) : 0 },
             {
               yPercent: 0,
               duration: animate ? 0.4 : 0,
@@ -97,8 +108,8 @@ export function Menu() {
       ? ["ArrowUp", "ArrowDown"]
       : ["ArrowLeft", "ArrowRight"];
     let next = index;
-    if (e.key === offset[0]) next = (index + menu.length - 1) % menu.length;
-    else if (e.key === offset[1]) next = (index + 1) % menu.length;
+    if (e.key === offset[0]) next = Math.max(0, index - 1);
+    else if (e.key === offset[1]) next = Math.min(menu.length - 1, index + 1);
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = menu.length - 1;
     else return;
@@ -150,7 +161,7 @@ export function Menu() {
                 <Photo
                   name={c.id}
                   alt=""
-                  sizes="(max-width:760px) 94vw, 35vw"
+                  sizes="(max-width:760px) 94vw, 45vw"
                 />
               </span>
               <span className="category-label">{c.name}</span>
@@ -158,6 +169,43 @@ export function Menu() {
           ))}
         </div>
         <div className="menu-result">
+          {[-1, 1].map((step, slot) => {
+            const next = active + step;
+            const unavailable = next < 0 || next >= menu.length;
+            return (
+              <button
+                key={step}
+                ref={(el) => {
+                  controls.current[slot] = el;
+                }}
+                type="button"
+                className={"menu-arrow " + (step < 0 ? "previous" : "next")}
+                aria-label={
+                  step < 0 ? "Previous menu category" : "Next menu category"
+                }
+                disabled={unavailable}
+                aria-hidden={unavailable}
+                onClick={(event) => {
+                  if (
+                    (next === 0 || next === menu.length - 1) &&
+                    document.activeElement === event.currentTarget
+                  ) {
+                    controls.current[1 - slot]?.focus({ preventScroll: true });
+                  }
+                  setActive(next);
+                }}
+              >
+                <svg viewBox="0 0 24 32" aria-hidden="true">
+                  <path
+                    d={step < 0 ? "M18 3 5 16l13 13" : "m6 3 13 13L6 29"}
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth="1.7"
+                  />
+                </svg>
+              </button>
+            );
+          })}
           <div ref={panels} className="panels">
             {menu.map((c, i) => (
               <div
@@ -190,21 +238,6 @@ export function Menu() {
               </div>
             ))}
           </div>
-          <button
-            type="button"
-            className="next"
-            aria-label="Next menu category"
-            onClick={() => setActive((i) => (i + 1) % menu.length)}
-          >
-            <svg viewBox="0 0 32 48" aria-hidden="true">
-              <path
-                d="M5 3l20 21L5 45"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="3"
-              />
-            </svg>
-          </button>
           <span className="sr-only" role="status">
             {menu[active].name}
           </span>

@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 import { menu, priceLabel } from "../src/data/menu";
 import { readFile } from "node:fs/promises";
-test("all categories, prices, keyboard, wraparound and printable download", async ({
+test("all categories, prices, keyboard boundaries and printable download", async ({
   page,
 }, info) => {
   await page.goto("/#menu");
@@ -16,11 +16,10 @@ test("all categories, prices, keyboard, wraparound and printable download", asyn
         panel.getByRole("listitem").filter({ hasText: item.name }),
       ).toContainText(priceLabel(item.price));
   }
-  await page.getByRole("button", { name: "Next menu category" }).click();
-  await expect(tabs.first()).toHaveAttribute("aria-selected", "true");
-  await tabs.first().press("ArrowLeft");
+  await tabs.last().press("ArrowRight");
   await expect(tabs.last()).toBeFocused();
   await tabs.last().press("Home");
+  await tabs.first().press("ArrowLeft");
   await expect(tabs.first()).toBeFocused();
   const pending = page.waitForEvent("download");
   await page.getByRole("link", { name: "Download Menu" }).click();
@@ -82,7 +81,9 @@ test("responsive layouts, mobile navigation, focus and menu", async ({
   for (const route of ["/find-us", "/"]) {
     await page.goto(route);
     await page.locator("h1").waitFor();
-    for (const width of [1920, 1440, 1280, 1024, 768, 430, 390, 375, 320]) {
+    for (const width of [
+      1920, 1440, 1366, 1280, 1024, 768, 430, 390, 375, 320,
+    ]) {
       await page.setViewportSize({ width, height: 850 });
       expect(
         await page.evaluate(() => document.documentElement.scrollWidth),
@@ -116,7 +117,7 @@ test("responsive layouts, mobile navigation, focus and menu", async ({
     );
   }
   await page.getByRole("tab").last().press("ArrowDown");
-  await expect(page.getByRole("tab").first()).toBeFocused();
+  await expect(page.getByRole("tab").last()).toBeFocused();
 });
 test("animated entry, interruption, repeated navigation and repeat visit", async ({
   page,

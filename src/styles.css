@@ -381,39 +381,62 @@ main:focus {
 }
 .menu-result {
   position: relative;
-  margin-top: 21px;
-}
-.panels {
   display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 44px;
+  width: min(100%, 980px);
+  margin: clamp(24px, 2.4vw, 40px) auto 0;
 }
+.panels,
 .menu-panel {
-  grid-area: 1/1;
+  display: grid;
+  grid-area: 1 / 1 / span 2 / -1;
+  grid-template-rows: subgrid;
+  min-width: 0;
 }
 .menu-panel[aria-hidden="true"] {
   visibility: hidden;
   pointer-events: none;
 }
 .menu-panel h3 {
+  align-self: center;
   text-align: center;
-  font-size: clamp(26px, 2.45vw, 34px);
-  line-height: 1.35;
+  padding-inline: 48px;
+  text-wrap: balance;
+  font-size: clamp(28px, 2.65vw, 40px);
+  line-height: 1.22;
 }
-.next {
-  position: absolute;
-  right: 0;
-  top: 0;
+.menu-arrow {
+  grid-row: 1;
+  grid-column: 1;
+  z-index: 1;
+  align-self: center;
+  color: var(--color-olive);
   width: 44px;
   height: 44px;
   display: grid;
   place-items: center;
 }
-.next svg {
-  width: 18px;
-  height: 26px;
-  transition: transform 0.2s;
+.menu-arrow.next {
+  grid-column: 3;
 }
-.next:hover svg {
-  transform: translateX(3px);
+.menu-arrow:disabled {
+  pointer-events: none;
+}
+.menu-arrow svg {
+  width: 21px;
+  height: 29px;
+  transition:
+    transform 0.2s,
+    color 0.2s;
+}
+@media (hover: hover) {
+  .menu-arrow:hover svg {
+    color: var(--color-terracotta);
+    transform: translateX(-3px);
+  }
+  .menu-arrow.next:hover svg {
+    transform: translateX(3px);
+  }
 }
 .price-list {
   list-style: none;
@@ -747,10 +770,7 @@ main:focus {
     font-size: 20px;
   }
   .menu-panel h3 {
-    text-align: left;
-    padding-right: 44px;
     font-size: 26px;
-    min-height: 42px;
   }
   .price-list {
     display: flex;
